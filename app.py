@@ -75,3 +75,16 @@ if "vector_store" not in st.session_state:
 # Sidebar file uploader mock
 with st.sidebar:
     uploaded_files = st.file_uploader("Upload PDFs", type=["pdf"], accept_multiple_files=True)
+# Quiz layout structures
+if "quiz_questions" not in st.session_state:
+    st.session_state.quiz_questions = []
+if "quiz_index" not in st.session_state:
+    st.session_state.quiz_index = 0
+if "quiz_score" not in st.session_state:
+    st.session_state.quiz_score = 0
+if "quiz_submitted" not in st.session_state:
+    st.session_state.quiz_submitted = False
+if "quiz_finished" not in st.session_state:
+    st.session_state.quiz_finished = False
+
+app_mode = "ðŸ’¬ Conversational Chat" # default
