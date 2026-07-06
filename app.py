@@ -44,3 +44,23 @@ with st.sidebar:
 
 st.markdown('<div class="gradient-text">ðŸŒŒ Antigravity AI</div>', unsafe_allow_html=True)
 st.markdown('<div class="gradient-subtext">Chat with your documents, learn with custom quizzes.</div>', unsafe_allow_html=True)
+from pypdf import PdfReader
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_google_genai import GoogleGenAIEmbeddings
+
+def extract_text_from_pdfs(pdf_files):
+    text = ""
+    for pdf_file in pdf_files:
+        pdf_reader = PdfReader(pdf_file)
+        for page in pdf_reader.pages:
+            page_text = page.extract_text()
+            if page_text:
+                text += page_text + "\n"
+    return text
+
+def process_pdf_text_to_chunks(text, api_key):
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+    chunks = text_splitter.split_text(text)
+    embeddings = GoogleGenAIEmbeddings(model="models/embedding-001", google_api_key=api_key)
+    return FAISS.from_texts(chunks, embeddings)
