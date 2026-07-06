@@ -64,3 +64,14 @@ def process_pdf_text_to_chunks(text, api_key):
     chunks = text_splitter.split_text(text)
     embeddings = GoogleGenAIEmbeddings(model="models/embedding-001", google_api_key=api_key)
     return FAISS.from_texts(chunks, embeddings)
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage, SystemMessage
+
+if "pdf_processed" not in st.session_state:
+    st.session_state.pdf_processed = False
+if "vector_store" not in st.session_state:
+    st.session_state.vector_store = None
+
+# Sidebar file uploader mock
+with st.sidebar:
+    uploaded_files = st.file_uploader("Upload PDFs", type=["pdf"], accept_multiple_files=True)
