@@ -88,3 +88,11 @@ if "quiz_finished" not in st.session_state:
     st.session_state.quiz_finished = False
 
 app_mode = "ðŸ’¬ Conversational Chat" # default
+# Added helper parser
+def clean_and_parse_json(response_text):
+    text = response_text.strip()
+    if text.startswith("`json"):
+        text = text[7:]
+    if text.endswith("`"):
+        text = text[:-3]
+    return json.loads(text.strip())
