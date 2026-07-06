@@ -9,7 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 # Page Config
 st.set_page_config(
-    page_title="Antigravity AI Chat & Quiz Studio",
+    page_title="DocuMind Chat & Quiz Studio",
     page_icon="🌌",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -302,7 +302,7 @@ with st.sidebar:
                         st.error(f"Failed to generate quiz: {str(e)}")
 
 # Header
-st.markdown('<div class="gradient-text">🌌 Antigravity AI</div>', unsafe_allow_html=True)
+st.markdown('<div class="gradient-text">🌌 DocuMind AI</div>', unsafe_allow_html=True)
 st.markdown('<div class="gradient-subtext">Chat with your documents, learn with custom quizzes.</div>', unsafe_allow_html=True)
 
 # Main Section - Chat Mode
@@ -321,7 +321,7 @@ if app_mode == "💬 Conversational Chat":
             st.write(message["content"])
             
     # Process user query
-    if user_query := st.chat_input("Message Antigravity AI..."):
+    if user_query := st.chat_input("Message DocuMind AI..."):
         if not api_key:
             st.error("🔑 API Key is required to chat. Please enter it in the sidebar.")
         else:

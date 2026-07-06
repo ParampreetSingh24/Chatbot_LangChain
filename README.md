@@ -15,7 +15,7 @@ Make sure you have **Python 3.9+** installed on your system.
 ### 2. Clone/Open the Project Directory
 Navigate to this directory in your terminal:
 ```bash
-cd C:\Users\vansh\.gemini\antigravity\scratch\langchain-pdf-chatbot
+cd langchain-pdf-chatbot
 ```
 
 ### 3. Create a Virtual Environment (Recommended)
