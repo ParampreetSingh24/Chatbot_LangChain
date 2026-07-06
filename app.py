@@ -1,0 +1,46 @@
+﻿import streamlit as st
+
+st.set_page_config(
+    page_title="Antigravity AI Chat & Quiz Studio",
+    page_icon="ðŸŒŒ",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+html, body, [data-testid="stAppViewContainer"], .main {
+    font-family: 'Outfit', sans-serif;
+    background-color: #0d1117;
+    color: #f0f6fc;
+}
+.gradient-text {
+    font-weight: 800;
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.8rem;
+    margin-bottom: 0.2rem;
+}
+.gradient-subtext {
+    color: #8b949e;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+[data-testid="stSidebar"] {
+    background-color: #161b22;
+    border-right: 1px solid #30363d;
+}
+</style>
+""", unsafe_allow_html=True)
+
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+with st.sidebar:
+    st.markdown('### âš™ï¸ Control Center')
+    api_key = st.text_input("Google Gemini API Key", type="password")
+
+st.markdown('<div class="gradient-text">ðŸŒŒ Antigravity AI</div>', unsafe_allow_html=True)
+st.markdown('<div class="gradient-subtext">Chat with your documents, learn with custom quizzes.</div>', unsafe_allow_html=True)
